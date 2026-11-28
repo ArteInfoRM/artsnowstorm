@@ -1,0 +1,336 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:c808da33-06a0-448a-a2e3-72d7bf20a5c4",
+  "version": 3,
+  "metadata": {
+    "timestamp": "2026-11-28T16:18:51.870873+00:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:generic/tecnoacquisti/artsnowstorm@1.0.5",
+      "name": "artsnowstorm",
+      "version": "1.0.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "tecnoacquisti:inventory-method",
+        "value": "Manual source inventory with SHA-256 file digests. No Composer or npm dependency manifest present."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "file:views/js/snowstorm.js",
+      "name": "DHTML Snowstorm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13527207af916512a9818de0fe8d2e6197cecaea64d8c04f853d9b8ad35ff558"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "version": "1.44.20131208",
+      "author": "Scott Schiller",
+      "description": "Bundled adaptation in views/js/snowstorm.js. Reads PrestaShop animation settings. Includes upstream fixes for decorative flake accessibility and bottom positioning.",
+      "modified": true,
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.schillmania.com/projects/snowstorm/"
+        },
+        {
+          "type": "license",
+          "url": "https://www.schillmania.com/projects/snowstorm/license.txt"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:documentation/index.php",
+      "name": "documentation/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:index.php",
+      "name": "index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:licenses/index.php",
+      "name": "licenses/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:sql/index.php",
+      "name": "sql/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:translations/index.php",
+      "name": "translations/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/css/index.php",
+      "name": "views/css/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/img/index.php",
+      "name": "views/img/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/index.php",
+      "name": "views/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/js/index.php",
+      "name": "views/js/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/templates/admin/index.php",
+      "name": "views/templates/admin/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/templates/hook/index.php",
+      "name": "views/templates/hook/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/templates/index.php",
+      "name": "views/templates/index.php",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7964a9358f0eba97ad59d0b054e4543dd54096f605be6d2caeada6342060bed3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AFL-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:logo.png",
+      "name": "logo.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7e8f0b582ea4b8590bab86f7534c2d1189d1308e0280a13dc46af90e5a7e862"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:views/img/logo-tecnoacquisti.svg",
+      "name": "views/img/logo-tecnoacquisti.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d834bb8c23732ce22f9609d4bf2ab35a2baf670105abd813e1891d0bd9ca436"
+        }
+      ]
+    },
+    {
+      "name": "PrestaShop",
+      "type": "framework",
+      "bom-ref": "host:PrestaShop",
+      "description": "Supplied by the host shop. Version depends on the deployment."
+    },
+    {
+      "name": "Smarty",
+      "type": "library",
+      "bom-ref": "host:Smarty",
+      "description": "Supplied by the host shop. Version depends on the deployment."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/tecnoacquisti/artsnowstorm@1.0.5",
+      "dependsOn": [
+        "file:views/js/snowstorm.js",
+        "file:documentation/index.php",
+        "file:index.php",
+        "file:licenses/index.php",
+        "file:sql/index.php",
+        "file:translations/index.php",
+        "file:views/css/index.php",
+        "file:views/img/index.php",
+        "file:views/index.php",
+        "file:views/js/index.php",
+        "file:views/templates/admin/index.php",
+        "file:views/templates/hook/index.php",
+        "file:views/templates/index.php",
+        "file:logo.png",
+        "file:views/img/logo-tecnoacquisti.svg",
+        "host:PrestaShop",
+        "host:Smarty"
+      ]
+    }
+  ]
+}

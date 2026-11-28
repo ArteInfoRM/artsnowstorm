@@ -328,6 +328,7 @@ var snowStorm = (function(window, document) {
     this.fontSize = Math.max(8, Math.min(this.visualSize - 2, Math.round(this.visualSize * 0.6)));
 
     this.o = document.createElement('div');
+    this.o.setAttribute('aria-hidden', 'true');
     this.o.innerHTML = storm.snowCharacter;
     if (storm.className) this.o.setAttribute('class', storm.className);
     this.o.style.color = storm.snowColor;
@@ -363,6 +364,7 @@ var snowStorm = (function(window, document) {
         s.o.style.top = storm.flakeBottom+'px';
       } else {
         s.o.style.display = 'none';
+        s.o.style.top = 'auto';
         s.o.style.bottom = '0%';
         s.o.style.position = 'fixed';
         s.o.style.display = 'block';

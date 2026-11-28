@@ -28,3 +28,8 @@
 /Makefile export-ignore
 /config.xml export-ignore
 /config_it.xml  export-ignore
+
+/sbom.cdx.json export-ignore
+/dist export-ignore
+/.keep export-ignore
+/config*.xml export-ignore

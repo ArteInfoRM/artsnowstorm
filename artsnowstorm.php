@@ -1,13 +1,13 @@
 <?php
 /**
- * 2009-2025 Tecnoacquisti.com
+ * 2009-2026 Tecnoacquisti.com
  *
  * For support feel free to contact us on our website at http://www.tecnoacquisti.com
  *
  * @author    Arte e Informatica <helpdesk@tecnoacquisti.com>
- * @copyright 2009-2025 Arte e Informatica
- * @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
- * @version   1.0.0
+ * @copyright 2009-2026 Arte e Informatica
+ * @license   https://opensource.org/license/mit/ MIT License
+ * @version   1.0.5
  */
 
 if (!defined('_PS_VERSION_')) {
@@ -22,7 +22,7 @@ class Artsnowstorm extends Module
     {
         $this->name = 'artsnowstorm';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.4';
+        $this->version = '1.0.5';
         $this->author = 'Tecnoacquisti.com';
         $this->need_instance = 0;
 
@@ -33,7 +33,7 @@ class Artsnowstorm extends Module
         $this->displayName = $this->l('Art Free Snow Storm');
         $this->description = $this->l('The module inserts a javascript effect for a perfect storm of snow');
 
-        $this->ps_versions_compliancy = array('min' => '1.6', 'max' => _PS_VERSION_);
+        $this->ps_versions_compliancy = ['min' => '1.6', 'max' => _PS_VERSION_];
 
 
     }
@@ -80,7 +80,7 @@ class Artsnowstorm extends Module
     public function getContent()
     {
         $output = null;
-		$this->_errors = array();
+		$this->_errors = [];
 
 		/**
          * If values have been submitted in the form, process.
@@ -115,13 +115,13 @@ class Artsnowstorm extends Module
             }
 
 			if (!Validate::isColor($artsnowstorm_snow_color)) {
-					    $this->_errors[] = 'Color not valid';
+					    $this->_errors[] = $this->l('Invalid snow color.');
                 }
 			if (!is_numeric($artsnowstorm_max_active)) {
-					    $this->_errors[] = 'Flakes Max is NOT numeric';
+					    $this->_errors[] = $this->l('The maximum number of falling flakes must be numeric.');
                 }
 			if (!is_numeric($artsnowstorm_max)) {
-					    $this->_errors[] = 'Flakes Max Active is NOT numeric';
+					    $this->_errors[] = $this->l('The maximum number of flakes must be numeric.');
                 }
 
 			if (!count($this->_errors)){
@@ -148,9 +148,9 @@ class Artsnowstorm extends Module
         $useSsl = (bool)Configuration::get('PS_SSL_ENABLED_EVERYWHERE') || (bool)Configuration::get('PS_SSL_ENABLED');
         $shop_base_url = $this->context->link->getBaseLink((int)$this->context->shop->id, $useSsl);
 
-        $this->context->smarty->assign(array(
+        $this->context->smarty->assign([
             'shop_base_url' => $shop_base_url,
-        ));
+        ]);
 
         $output .= $this->context->smarty->fetch($this->local_path.'views/templates/admin/configure.tpl');
         $output .= $this->renderForm();
@@ -179,13 +179,13 @@ class Artsnowstorm extends Module
             .'&configure='.$this->name.'&tab_module='.$this->tab.'&module_name='.$this->name;
         $helper->token = Tools::getAdminTokenLite('AdminModules');
 
-        $helper->tpl_vars = array(
+        $helper->tpl_vars = [
             'fields_value' => $this->getConfigFormValues(), /* Add values for your inputs */
             'languages' => $this->context->controller->getLanguages(),
             'id_language' => $this->context->language->id,
-        );
+        ];
 
-        return $helper->generateForm(array($this->getConfigForm()));
+        return $helper->generateForm([$this->getConfigForm()]);
     }
 
     /**
@@ -193,175 +193,175 @@ class Artsnowstorm extends Module
      */
     protected function getConfigForm()
     {
-        return array(
-            'form' => array(
-                'legend' => array(
+        return [
+            'form' => [
+                'legend' => [
                 'title' => $this->l('Settings'),
                 'icon' => 'icon-cogs',
-                ),
-                'input' => array(
-                    array(
+                ],
+                'input' => [
+                    [
                         'type' => 'select',
                         'label' => $this->l('Snow Emoji'),
                         'name' => 'ARTSNOWSTORM_EMOJI',
                         'required' => false,
-                        'options' => array(
-                            'query' => array(
-                                array('id' => '●',   'name' => '● '.$this->l('Classic dot')),
-                                array('id' => '🎃', 'name' => '🎃 '.$this->l('Pumpkin (Halloween)')),
-                                array('id' => '👻', 'name' => '👻 '.$this->l('Ghost (Halloween)')),
-                                array('id' => '❄️', 'name' => '❄️ '.$this->l('Snowflake')),
-                                array('id' => '☃️', 'name' => '☃️ '.$this->l('Snowman')),
-                                array('id' => '🎄', 'name' => '🎄 '.$this->l('Christmas Tree')),
-                                array('id' => '🎅', 'name' => '🎅 '.$this->l('Santa')),
-                                array('id' => '🎉',  'name' => '🎉 '.$this->l('Party Popper (New Year)')),
-                                array('id' => '🥂',  'name' => '🥂 '.$this->l('Clinking Glasses (New Year)')),
-                                array('id' => '❤️',  'name' => '❤️ '.$this->l('Heart (Valentine)')),
-                                array('id' => '💘',  'name' => '💘 '.$this->l('Heart Arrow (Valentine)')),
-                                array('id' => '🤡',  'name' => '🤡 '.$this->l('Clown (Carnival)')),
-                                array('id' => '🎭',  'name' => '🎭 '.$this->l('Mask (Carnival)')),
-                                array('id' => '🥳',  'name' => '🥳 '.$this->l('Celebration (Carnival)')),
-                                array('id' => '🐣',  'name' => '🐣 '.$this->l('Chick (Easter)')),
-                                array('id' => '🐰',  'name' => '🐰 '.$this->l('Bunny (Easter)')),
-                                array('id' => '🌷',  'name' => '🌷 '.$this->l('Tulip (Easter)')),
-                                array('id' => '🌸',  'name' => '🌸 '.$this->l('Cherry Blossom (Flower)')),
-                                array('id' => '🌼',  'name' => '🌼 '.$this->l('Blossom (Flower)')),
-                                array('id' => '🏵️', 'name' => '🏵️ '.$this->l('Rosette (Flower)')),
-                            ),
+                        'options' => [
+                            'query' => [
+                                ['id' => '●',   'name' => '● '.$this->l('Classic dot')],
+                                ['id' => '🎃', 'name' => '🎃 '.$this->l('Pumpkin (Halloween)')],
+                                ['id' => '👻', 'name' => '👻 '.$this->l('Ghost (Halloween)')],
+                                ['id' => '❄️', 'name' => '❄️ '.$this->l('Snowflake')],
+                                ['id' => '☃️', 'name' => '☃️ '.$this->l('Snowman')],
+                                ['id' => '🎄', 'name' => '🎄 '.$this->l('Christmas Tree')],
+                                ['id' => '🎅', 'name' => '🎅 '.$this->l('Santa')],
+                                ['id' => '🎉',  'name' => '🎉 '.$this->l('Party Popper (New Year)')],
+                                ['id' => '🥂',  'name' => '🥂 '.$this->l('Clinking Glasses (New Year)')],
+                                ['id' => '❤️',  'name' => '❤️ '.$this->l('Heart (Valentine)')],
+                                ['id' => '💘',  'name' => '💘 '.$this->l('Heart Arrow (Valentine)')],
+                                ['id' => '🤡',  'name' => '🤡 '.$this->l('Clown (Carnival)')],
+                                ['id' => '🎭',  'name' => '🎭 '.$this->l('Mask (Carnival)')],
+                                ['id' => '🥳',  'name' => '🥳 '.$this->l('Celebration (Carnival)')],
+                                ['id' => '🐣',  'name' => '🐣 '.$this->l('Chick (Easter)')],
+                                ['id' => '🐰',  'name' => '🐰 '.$this->l('Bunny (Easter)')],
+                                ['id' => '🌷',  'name' => '🌷 '.$this->l('Tulip (Easter)')],
+                                ['id' => '🌸',  'name' => '🌸 '.$this->l('Cherry Blossom (Flower)')],
+                                ['id' => '🌼',  'name' => '🌼 '.$this->l('Blossom (Flower)')],
+                                ['id' => '🏵️', 'name' => '🏵️ '.$this->l('Rosette (Flower)')],
+                            ],
                             'id' => 'id',
                             'name' => 'name',
-                        ),
-                    ),
-                    array(
+                        ],
+                    ],
+                    [
                         'col' => 3,
                         'type' => 'text',
                         'name' => 'ARTSNOWSTORM_FLAKE_SIZE',
                         'label' => $this->l('Flake Size (px)'),
                         'desc' => $this->l('Set the flake size in pixels (minimum 24 - maximum 150).'),
                         'required' => false,
-                    ),
-                    array(
+                    ],
+                    [
                         'type' => 'switch',
                         'label' => $this->l('Use Twinkle Effect'),
                         'name' => 'ARTSNOWSTORM_TWINKLE_EFFECT',
                         'is_bool' => true,
                         'desc' => $this->l('Allow snow to randomly "flicker" in and out of view while falling'),
-                        'values' => array(
-                            array(
+                        'values' => [
+                            [
                                 'id' => 'active_on',
                                 'value' => true,
                                 'label' => $this->l('Enabled')
-                            ),
-                            array(
+                            ],
+                            [
                                 'id' => 'active_off',
                                 'value' => false,
                                 'label' => $this->l('Disabled')
-                            )
-                        ),
-                    ),
-					array(
+                            ]
+                        ],
+                    ],
+					[
                         'type' => 'switch',
                         'label' => $this->l('Follow Mouse'),
                         'name' => 'ARTSNOWSTORM_FOLLOW_MOUSE',
                         'is_bool' => true,
                         'desc' => $this->l('Allows snow to move dynamically with the "wind", relative to the mouse\'s X (left/right) coordinates.'),
-                        'values' => array(
-                            array(
+                        'values' => [
+                            [
                                 'id' => 'active_on',
                                 'value' => true,
                                 'label' => $this->l('Enabled')
-                            ),
-                            array(
+                            ],
+                            [
                                 'id' => 'active_off',
                                 'value' => false,
                                 'label' => $this->l('Disabled')
-                            )
-                        ),
-                    ),
-						array(
+                            ]
+                        ],
+                    ],
+						[
                         'type' => 'switch',
                         'label' => $this->l('Freeze On Blur'),
                         'name' => 'ARTSNOWSTORM_ON_BLUR',
                         'is_bool' => true,
                         'desc' => $this->l('Stops the snow effect when the browser window goes out of focus, eg., user is in another tab. Saves CPU, nicer to user.'),
-                        'values' => array(
-                            array(
+                        'values' => [
+                            [
                                 'id' => 'active_on',
                                 'value' => true,
                                 'label' => $this->l('Enabled')
-                            ),
-                            array(
+                            ],
+                            [
                                 'id' => 'active_off',
                                 'value' => false,
                                 'label' => $this->l('Disabled')
-                            )
-                        ),
-                    ),
-							array(
+                            ]
+                        ],
+                    ],
+							[
                         'type' => 'switch',
                         'label' => $this->l('Snow Stick'),
                         'name' => 'ARTSNOWSTORM_SNOW_STICK',
                         'is_bool' => true,
                         'desc' => $this->l('Allows the snow to "stick" to the bottom of the window. When off, snow will never sit at the bottom.'),
-                        'values' => array(
-                            array(
+                        'values' => [
+                            [
                                 'id' => 'active_on',
                                 'value' => true,
                                 'label' => $this->l('Enabled')
-                            ),
-                            array(
+                            ],
+                            [
                                 'id' => 'active_off',
                                 'value' => false,
                                 'label' => $this->l('Disabled')
-                            )
-                        ),
-                    ),
-                    array(
+                            ]
+                        ],
+                    ],
+                    [
                         
                         'type' => 'color',
                         'desc' => $this->l('Enter the color in html format (es. #FFFFFF)'),
                         'name' => 'ARTSNOWSTORM_SNOW_COLOR',
                         'label' => $this->l('Snow Color'),
-                    ),
-					array(
+                    ],
+					[
 					    'col' => 3,
                         'type' => 'text',
                         'name' => 'ARTSNOWSTORM_MAX',
                         'label' => $this->l('Flakes Max'),
 						'desc' => $this->l('Sets the maximum number of snowflakes that can exist on the screen at any given time.'),
-                    ),
-                    array(
+                    ],
+                    [
 					    'col' => 3,
                         'type' => 'text',
                         'name' => 'ARTSNOWSTORM_MAX_ACTIVE',
                         'label' => $this->l('Flakes Max Active'),
 						'desc' => $this->l('Sets the limit of "falling" snowflakes (ie. moving on the screen, thus considered to be active.)'),
-                    ),
-                    array(
+                    ],
+                    [
                         'type' => 'switch',
                         'label' => $this->l('Exclude Mobile'),
                         'name' => 'ARTSNOWSTORM_EXCLUDE_M',
                         'is_bool' => true,
                         'desc' => $this->l('Exclude mobile devices (iPhone, Android ...)'),
-                        'values' => array(
-                            array(
+                        'values' => [
+                            [
                                 'id' => 'active_on',
                                 'value' => true,
                                 'label' => $this->l('Enabled')
-                            ),
-                            array(
+                            ],
+                            [
                                 'id' => 'active_off',
                                 'value' => false,
                                 'label' => $this->l('Disabled')
-                            )
-                        ),
-                    ),
-                ),
-                'submit' => array(
+                            ]
+                        ],
+                    ],
+                ],
+                'submit' => [
                     'title' => $this->l('Save'),
-                ),
-            ),
-        );
+                ],
+            ],
+        ];
     }
 
     /**
@@ -369,7 +369,7 @@ class Artsnowstorm extends Module
      */
     protected function getConfigFormValues()
     {
-        return array(
+        return [
 		    'ARTSNOWSTORM_TWINKLE_EFFECT' => Tools::getValue('ARTSNOWSTORM_TWINKLE_EFFECT', Configuration::get('ARTSNOWSTORM_TWINKLE_EFFECT')),
 			'ARTSNOWSTORM_MAX_ACTIVE' => Tools::getValue('ARTSNOWSTORM_MAX_ACTIVE', Configuration::get('ARTSNOWSTORM_MAX_ACTIVE')),
 			'ARTSNOWSTORM_ON_BLUR' => Tools::getValue('ARTSNOWSTORM_ON_BLUR', Configuration::get('ARTSNOWSTORM_ON_BLUR')),
@@ -380,7 +380,7 @@ class Artsnowstorm extends Module
 			'ARTSNOWSTORM_SNOW_COLOR' => Tools::getValue('ARTSNOWSTORM_SNOW_COLOR', Configuration::get('ARTSNOWSTORM_SNOW_COLOR')),
             'ARTSNOWSTORM_EMOJI' => Tools::getValue('ARTSNOWSTORM_EMOJI', Configuration::get('ARTSNOWSTORM_EMOJI')),
             'ARTSNOWSTORM_FLAKE_SIZE' => Tools::getValue('ARTSNOWSTORM_FLAKE_SIZE', Configuration::get('ARTSNOWSTORM_FLAKE_SIZE')),
-        );
+        ];
     }
 
     /**
@@ -442,7 +442,7 @@ class Artsnowstorm extends Module
         $artsnowstorm_shadow = '0';
 
         // Prepara anche un oggetto di configurazione JSON per il template/JS
-        $config = array(
+        $config = [
             'flakeWidth'      => $artsnowstorm_flake_size,
             'flakeHeight'     => $artsnowstorm_flake_size,
             'snowColor'       => $artsnowstorm_snow_color,
@@ -455,9 +455,9 @@ class Artsnowstorm extends Module
             'flakesMax'       => $artsnowstorm_max,
             'flakesMaxActive' => $artsnowstorm_max_active,
             'freezeOnBlur'    => $artsnowstorm_on_blur,
-        );
+        ];
 
-        $this->smarty->assign(array(
+        $this->smarty->assign([
             'artsnowstorm_twinkle_effect' => $artsnowstorm_twinkle_effect,
             'artsnowstorm_follow_mouse' => $artsnowstorm_follow_mouse,
             'artsnowstorm_snow_color' => $artsnowstorm_snow_color,
@@ -472,7 +472,7 @@ class Artsnowstorm extends Module
             'artsnowstorm_emoji' => $artsnowstorm_emoji,
             'artsnowstorm_config_json' => json_encode($config),
             'artsnowstorm_config' => $config,
-        ));
+        ]);
 
         return $this->display(__FILE__, 'artsnowstorm.tpl');
     }

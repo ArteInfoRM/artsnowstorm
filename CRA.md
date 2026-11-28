@@ -2,7 +2,7 @@
 
 ## Product and intended use
 
-Art Free Snow Storm 1.0.5 adds a decorative browser animation to a PrestaShop storefront. Authorized shop staff configure the effect in Module Manager. The module description lists PrestaShop 1.7, 8 and 9. Its entry point declares a minimum of 1.6. This inventory records the existing declaration. Compatibility testing must identify the precise shop and PHP versions exercised.
+Art Free Snow Storm 1.0.6 adds a decorative browser animation to a PrestaShop storefront. Authorized shop staff configure the effect in Module Manager. The module description lists PrestaShop 1.7, 8 and 9. Its entry point declares a minimum of 1.6. This inventory records the existing declaration. Compatibility testing must identify the precise shop and PHP versions exercised.
 
 ## Data and execution
 

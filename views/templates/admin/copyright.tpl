@@ -6,7 +6,7 @@
 *
 *  @author    Arte e Informatica <admin@arteinformatica.eu>
 *  @copyright 2009-2026 Arte e Informatica
-*  @version   1.0.5
+*  @version   1.0.6
 *  @license   https://opensource.org/license/mit/ MIT License
 *
 *}
